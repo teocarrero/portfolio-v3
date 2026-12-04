@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio de Teo Carrero Valls, estudiante de ASIX en La Salle Gràcia: redes, sistemas e IoT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#ebe9f0; --paper2:#dedbe6; --ink:#16150f; --mute:#6b675a; --rule:#cbc7d6;
@@ -20,7 +20,7 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-web
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 .mono{font-family:var(--mono)}
-/* fondo: curvas de nivel */
+/* fondo: placa de circuito (pistas y chips) */
 #net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
 /* nav */
@@ -82,9 +82,10 @@ h3.k{font:500 12.5px var(--mono);color:var(--mute);margin:0 0 14px;text-transfor
 
 /* proyectos */
 .proj{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:44px 0;border-top:1px solid var(--rule);align-items:center}
-.proj:first-of-type{border-top:0;padding-top:0}
-.proj:nth-of-type(even) .fig{order:2}
-@media(max-width:820px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .fig{order:0}}
+.sh+.proj,.more+.proj{border-top:0}
+.sh+.proj{padding-top:0}
+.proj.flip .fig{order:2}
+@media(max-width:820px){.proj{grid-template-columns:1fr}.proj.flip .fig{order:0}}
 .fig{margin:0}
 .fig .frame{background:#fbf9f3;border:1px solid var(--ink);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;box-shadow:7px 7px 0 var(--ink);overflow:hidden}
 .fig svg,.fig img{width:100%;height:100%;display:block}
@@ -100,6 +101,21 @@ h3.t{font:600 30px/1.1 var(--serif);letter-spacing:-.01em;margin-bottom:12px}
 a.proj{text-decoration:none}
 a.proj:hover h3.t{text-decoration:underline;text-decoration-color:var(--sig);text-underline-offset:6px}
 .more{font:500 12.5px var(--mono);color:var(--mute);margin:20px 0 0;padding-top:28px;border-top:1px solid var(--ink)}
+
+/* sobre mí */
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:36px}}
+.about p{font-size:18px;color:#2c2a22;margin:0 0 16px;max-width:600px}
+.about b{font-weight:600;color:var(--ink);background:linear-gradient(transparent 60%,rgba(229,67,26,.2) 0)}
+.seek{border:1px solid var(--ink);background:var(--paper);box-shadow:7px 7px 0 var(--ink);padding:26px 28px}
+.seek h3.k{color:var(--sig);margin-bottom:16px}
+.seek p{font-size:17px}
+.seek .motto{font:500 13px var(--mono);color:var(--mute);margin:20px 0 0;padding-top:14px;border-top:1px dashed var(--rule)}
+ul.soft{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+@media(max-width:820px){ul.soft{grid-template-columns:1fr}}
+ul.soft li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:15.5px;color:#34322a}
+ul.soft b{display:block;font:500 13px var(--mono);color:var(--ink);margin-bottom:3px}
+ul.soft li.key b::before{content:"★ ";color:var(--sig)}
 
 /* demo sensor */
 .live{margin-top:20px;border:1px solid var(--ink);padding:16px 18px;background:var(--paper2);font-family:var(--mono)}
@@ -144,7 +160,8 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
 <nav><div class="wrap">
   <a class="logo" href="#top">teo<b>.</b>carrero</a>
   <ul>
-    <li><a href="#skills">skills</a></li>
+    <li><a href="#about">sobre mí</a></li>
+<li><a href="#skills">skills</a></li>
     <li><a href="#projects">proyectos</a></li>
         <li><a href="#terminal">terminal</a></li>
     <li><a href="#contact">contacto</a></li>
@@ -167,25 +184,86 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
   </div>
 </div></header>
 
+<section id="about"><div class="wrap">
+<div class="sh"><span class="n">01 / sobre mí</span><h2>Quién soy y <em>qué busco</em></h2></div>
+<div class="about">
+<div>
+<p>Soy <b>Teo Carrero Valls</b>, estudiante de <b>2º de ASIX</b> en La Salle Gràcia y ahora hago las <b>prácticas en AWERTY</b> (Servicios Informáticos).</p>
+<p>Me muevo entre la teoría —el módulo de <b>redes con CCNA</b>— y la práctica: <b>montar, configurar, romper, arreglar y documentar</b>. Trabajo en equipo en un <b>proyecto de ciclo</b>, hago una <b>práctica de IoT</b> con Home Assistant, ESP32 y MQTT, y he <b>montado y desmontado servidores</b>.</p>
+<p>Hice un <b>Erasmus en Dublín</b> de junio a agosto, una experiencia internacional que me gustaría repetir.</p>
+</div>
+<aside class="seek">
+<h3 class="k">Qué busco</h3>
+<p>Busco un sitio donde <b>seguir aprendiendo y creciendo en sistemas y redes</b>, con retos reales de <b>infraestructura, redes e IoT</b>.</p>
+<p>Quiero <b>trabajar en equipo</b>, aprender de gente con experiencia y aportar <b>ganas de aprender</b>, <b>constancia</b> y <b>documentación clara</b> de todo lo que hago.</p>
+<p class="motto">// si no está documentado, no está terminado</p>
+</aside>
+</div>
+</div></section>
+
 <section id="skills"><div class="wrap">
-  <div class="sh"><span class="n">01 / skills</span><h2>Lo que uso <em>a diario</em></h2></div>
+  <div class="sh"><span class="n">02 / skills</span><h2>Lo que uso <em>a diario</em></h2></div>
   <div class="skills">
     <ul class="bars" id="bars"></ul>
     <div>
       <h3 class="k">Stack</h3>
       <div class="chips" id="stack"></div>
       <p class="legend"><b>★</b> = lo que más domino y uso, y mis puntos fuertes</p>
-      <h3 class="k">Soft skills</h3>
-      <div class="chips soft" id="soft"></div>
-    </div>
+      </div>
   </div>
+  <h3 class="k" style="margin-top:56px">Soft skills · y por qué las digo</h3>
+  <ul class="soft" id="soft"></ul>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <div class="sh"><span class="n">02 / proyectos</span><h2>Cosas que <em>he construido</em></h2></div>
+  <div class="sh"><span class="n">03 / proyectos</span><h2>Cosas que <em>he construido</em></h2></div>
 
-  <!-- 1 IoT -->
-  <article class="proj">
+  <!-- 3 CV -->
+  <a class="proj" href="https://cv-teo-carrero.vercel.app" target="_blank" rel="noopener">
+    <figure class="fig">
+      <div class="frame"><img src="https://raw.githubusercontent.com/teocarrero/CV-Teo-Carrero-Valls-p-gina-web/HEAD/Captura%20de%20pantalla%202026-05-06%20110926.png" alt="Captura de la web del curriculum" style="object-fit:contain;background:#000" loading="lazy"></div>
+      <figcaption>Fig. 1 — Captura real de la página del currículum.</figcaption>
+    </figure>
+    <div>
+      <div class="meta">// maquetado a mano</div>
+      <h3 class="t">CV en formato web ↗</h3>
+      <p>Mi currículum convertido en página web, maquetada a mano.</p>
+      <div class="chips"><span>HTML</span><span>CSS</span></div>
+    </div>
+  </a>
+
+  <!-- 4 BBDD -->
+  <a class="proj flip" href="https://github.com/teocarrero/BBDD-per-un-perruqueria" target="_blank" rel="noopener">
+    <figure class="fig">
+      <div class="frame"><img src="https://raw.githubusercontent.com/teocarrero/BBDD-per-un-perruqueria/HEAD/Model_relacional_perruqueria.png" alt="Modelo relacional de la base de datos de la peluquería" loading="lazy"></div>
+      <figcaption>Fig. 2 — Modelo relacional de la base de datos.</figcaption>
+    </figure>
+    <div>
+      <div class="meta">// bases de datos</div>
+      <h3 class="t">Base de datos para una peluquería ↗</h3>
+      <p>Diseño de la base de datos de un local pequeño.</p>
+      <div class="chips"><span>Bases de datos</span><span>Diseño</span></div>
+    </div>
+  </a>
+
+  <!-- 5 Servidor -->
+  <a class="proj" href="https://github.com/teocarrero/Muntatge-i-desmuntatge-d-un-servidor" target="_blank" rel="noopener">
+    <figure class="fig">
+      <div class="frame"><img src="servidor.jpg" alt="Piezas de un servidor HP desmontadas sobre una mesa" style="object-fit:cover" loading="lazy"></div>
+      <figcaption>Fig. 3 — Componentes del servidor tras el desmontaje.</figcaption>
+    </figure>
+    <div>
+      <div class="meta">// hardware</div>
+      <h3 class="t">Montaje y desmontaje de un servidor ↗</h3>
+      <p>Práctica de hardware: montar y desmontar un servidor paso a paso.</p>
+      <div class="chips"><span>Hardware</span><span>Servidores</span></div>
+    </div>
+  </a>
+
+<p class="more">// proyectos de clase · sin enlace público</p>
+
+<!-- 1 IoT -->
+  <article class="proj flip">
     <figure class="fig">
       <div class="frame">
         <svg viewBox="0 0 400 300" role="img" aria-label="Esquema: ESP32 con DHT11 publica por MQTT a un broker y Home Assistant muestra los datos">
@@ -205,7 +283,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
           <text x="24" y="280" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#6b675a">topic: casa/salon/dht11</text>
         </svg>
       </div>
-      <figcaption>Fig. 1 — Flujo del sensor: del ESP32 al panel de Home Assistant.</figcaption>
+      <figcaption>Fig. 4 — Flujo del sensor: del ESP32 al panel de Home Assistant.</figcaption>
     </figure>
     <div>
       <div class="meta">// en curso · fases 1-2 completadas</div>
@@ -244,7 +322,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
           </g>
         </svg>
       </div>
-      <figcaption>Fig. 2 — Esquema de segmentación (ilustrativo).</figcaption>
+      <figcaption>Fig. 5 — Esquema de segmentación (ilustrativo).</figcaption>
     </figure>
     <div>
       <div class="meta">// proyecto de ASIX II · equipo de 4</div>
@@ -259,55 +337,11 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
       <div class="chips"><span>Redes</span><span>Sistemas</span><span>Documentación</span></div>
     </div>
   </article>
-
-  <p class="more">// más proyectos en GitHub</p>
-
-  <!-- 3 CV -->
-  <a class="proj" href="https://cv-teo-carrero.vercel.app" target="_blank" rel="noopener">
-    <figure class="fig">
-      <div class="frame"><img src="https://raw.githubusercontent.com/teocarrero/CV-Teo-Carrero-Valls-p-gina-web/HEAD/Captura%20de%20pantalla%202026-05-06%20110926.png" alt="Captura de la web del curriculum" style="object-fit:contain;background:#000" loading="lazy"></div>
-      <figcaption>Fig. 3 — Captura real de la página del currículum.</figcaption>
-    </figure>
-    <div>
-      <div class="meta">// maquetado a mano</div>
-      <h3 class="t">CV en formato web ↗</h3>
-      <p>Mi currículum convertido en página web, maquetada a mano.</p>
-      <div class="chips"><span>HTML</span><span>CSS</span></div>
-    </div>
-  </a>
-
-  <!-- 4 BBDD -->
-  <a class="proj" href="https://github.com/teocarrero/BBDD-per-un-perruqueria" target="_blank" rel="noopener">
-    <figure class="fig">
-      <div class="frame"><img src="https://raw.githubusercontent.com/teocarrero/BBDD-per-un-perruqueria/HEAD/Model_relacional_perruqueria.png" alt="Modelo relacional de la base de datos de la peluquería" loading="lazy"></div>
-      <figcaption>Fig. 4 — Modelo relacional de la base de datos.</figcaption>
-    </figure>
-    <div>
-      <div class="meta">// bases de datos</div>
-      <h3 class="t">Base de datos para una peluquería ↗</h3>
-      <p>Diseño de la base de datos de un local pequeño.</p>
-      <div class="chips"><span>Bases de datos</span><span>Diseño</span></div>
-    </div>
-  </a>
-
-  <!-- 5 Servidor -->
-  <a class="proj" href="https://github.com/teocarrero/Muntatge-i-desmuntatge-d-un-servidor" target="_blank" rel="noopener">
-    <figure class="fig">
-      <div class="frame"><img src="servidor.jpg" alt="Piezas de un servidor HP desmontadas sobre una mesa" style="object-fit:cover" loading="lazy"></div>
-      <figcaption>Fig. 5 — Componentes del servidor tras el desmontaje.</figcaption>
-    </figure>
-    <div>
-      <div class="meta">// hardware</div>
-      <h3 class="t">Montaje y desmontaje de un servidor ↗</h3>
-      <p>Práctica de hardware: montar y desmontar un servidor paso a paso.</p>
-      <div class="chips"><span>Hardware</span><span>Servidores</span></div>
-    </div>
-  </a>
 </div></section>
 
 
 <section id="terminal"><div class="wrap">
-  <div class="sh"><span class="n">03 / terminal</span><h2>Pregúntale <em>a mi terminal</em></h2></div>
+  <div class="sh"><span class="n">04 / terminal</span><h2>Pregúntale <em>a mi terminal</em></h2></div>
   <div class="term" onclick="document.getElementById('cmd').focus()">
     <div class="bar"><i></i><i></i><i></i><span>teo@asix: ~</span></div>
     <div id="out"></div>
@@ -316,7 +350,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <div class="sh"><span class="n">04 / contacto</span><h2>¿Hablamos<em>?</em></h2></div>
+  <div class="sh"><span class="n">05 / contacto</span><h2>¿Hablamos<em>?</em></h2></div>
   <p>Si buscas a alguien con ganas de aprender, que documenta lo que hace y que no se rinde hasta que el ping responde, escríbeme.</p>
   <div class="cta">
     <a class="btn fill" href="https://www.linkedin.com/in/teo-carrero-valls-b83723320" target="_blank" rel="noopener">Conectar en LinkedIn ↗</a>
@@ -330,11 +364,21 @@ footer{border-top:1px solid var(--ink);padding:22px 0;font:400 12.5px var(--mono
 const skills=[["Redes (CCNA)",75],["Administración de sistemas",70],["IoT · MQTT · Home Assistant",70],["Electrónica con ESP32",60],["HTML · CSS · JavaScript",70],["Documentación técnica",80]];
 const key=["Cisco / CCNA","Linux","Windows Server","TCP/IP","VLANs","Home Assistant","MQTT","ESP32"];
 const stack=[...key,"DHT11","Arduino IDE","Obsidian","Git","HTML","CSS","JavaScript","VirtualBox","VS Code","Bases de datos"];
-const soft=["trabajo en equipo","resolución de problemas","autodidacta","documentación","constancia","comunicación","adaptabilidad","inglés (Erasmus en Dublín)","atención al detalle","aprendizaje continuo"];
+const soft=[
+["trabajo en equipo","Proyecto de ciclo en equipo de 4 (infraestructura de una asociación) y la práctica de IoT en pareja: repartir tareas y entregar juntos.",1],
+["resolución de problemas","Redes e IoT enseñan a diagnosticar: si el ping no responde o el sensor no publica, se revisa capa a capa hasta dar con la causa. Lo practico en la práctica de IoT y con el montaje de servidores.",1],
+["documentación","Documento todo en un vault de Obsidian y he trabajado la prememoria y el documento técnico y funcional del proyecto de la asociación.",1],
+["autodidacta","Este portfolio y mi CV web están maquetados a mano, sin frameworks, y la práctica de IoT me ha hecho aprender ESP32, MQTT y Home Assistant.",1],
+["constancia","La práctica de IoT avanza por fases (las dos primeras completadas) y la compagino con el ciclo y las prácticas en AWERTY.",0],
+["comunicación","Entrego la práctica de IoT en vídeo, escribo documentación técnica y funcional y trabajo a diario con compañeros.",0],
+["adaptabilidad","Erasmus en Dublín, prácticas en una empresa real (AWERTY) y saltar entre redes, sistemas, IoT y web según el proyecto.",0],
+["inglés (Erasmus en Dublín)","Estancia Erasmus de junio a agosto en Dublín (Irlanda), en un entorno internacional.",0],
+["atención al detalle","El modelo relacional de una base de datos, el esquema de VLANs o los topics MQTT piden que cada detalle cuadre.",0],
+["aprendizaje continuo","Del CCNA a IoT, bases de datos y web: cada módulo me ha dado una pieza nueva y quiero seguir creciendo en sistemas y redes.",0]
+];
 document.getElementById('bars').innerHTML=skills.map(([n,v])=>`<li><span>${n}</span><span class="v">${v}%</span><span class="seg">${Array.from({length:20},(_,i)=>`<i class="${i<v/5?'on':''}"></i>`).join('')}</span></li>`).join('');
 document.getElementById('stack').innerHTML=stack.map(s=>`<span${key.includes(s)?' class="key"':''}>${s}</span>`).join('');
-const keySoft=["trabajo en equipo","resolución de problemas","documentación","autodidacta"];
-document.getElementById('soft').innerHTML=soft.map(s=>`<span${keySoft.includes(s)?' class="key"':''}>${s}</span>`).join('');
+document.getElementById('soft').innerHTML=soft.map(function(s){return '<li'+(s[2]?' class="key"':'')+'><b>'+s[0]+'</b>'+s[1]+'</li>'}).join('');
 
 // demo sensor
 let T=22.7,H=51;
@@ -353,7 +397,7 @@ const C={
   help:()=>'comandos: whoami · skills · projects · contact · ping · clear',
   whoami:()=>'Teo Carrero Valls · 2º ASIX (La Salle Gràcia) · prácticas en AWERTY',
   skills:()=>skills.map(s=>s[0]+' '+s[1]+'%').join('\n'),
-  projects:()=>'1. Práctica IoT · Home Assistant\n2. Infraestructura para una asociación\n3. CV en formato web\n4. Base de datos para una peluquería\n5. Montaje y desmontaje de un servidor',
+  projects:()=>'1. CV en formato web\n2. Base de datos para una peluquería\n3. Montaje y desmontaje de un servidor\n4. Práctica IoT · Home Assistant\n5. Infraestructura para una asociación',
     contact:()=>'linkedin.com/in/teo-carrero-valls-b83723320 · github.com/teocarrero',
   ping:()=>'64 bytes from teo: icmp_seq=1 ttl=64 time=0.4 ms  (el ping responde)',
 };
@@ -367,21 +411,24 @@ cmd.addEventListener('keydown',e=>{
 });
 </script>
 <script>
-(()=>{const c=document.getElementById('net');if(!c)return;const x=c.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const CS=14,LV=11;let w,h,cols,rows,V,dpr=Math.min(devicePixelRatio||1,2),last=0,tt=0;
-const T=[[],[[3,0]],[[0,1]],[[3,1]],[[1,2]],[[3,0],[1,2]],[[0,2]],[[2,3]],[[2,3]],[[0,2]],[[0,1],[2,3]],[[1,2]],[[3,1]],[[0,1]],[[3,0]],[]];
-function size(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(w/CS)+1;rows=Math.ceil(h/CS)+1;V=new Float32Array((cols+1)*(rows+1))}
-function field(t){const s=.0042;for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){const px=i*CS*s,py=j*CS*s;V[j*(cols+1)+i]=(Math.sin(px*1.3+t)+Math.sin(py*1.7-t*.8)+Math.sin((px+py)*1.1+t*.6)+Math.sin(Math.hypot(px-2.2,py-1.4)*2.2-t*.5)+Math.sin(px*2.9-py*2.1+t*.3)*.5)/4.5}}
-function draw(){x.clearRect(0,0,w,h);field(tt);
-for(let l=0;l<LV;l++){const L=-.8+l*(1.6/(LV-1)),key=l%5===2;x.strokeStyle=key?'rgba(229,67,26,.42)':'rgba(29,58,138,'+(.12+.04*(l%2))+')';x.lineWidth=key?1.6:1;x.beginPath();
-for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=V[j*(cols+1)+i],b=V[j*(cols+1)+i+1],cc=V[(j+1)*(cols+1)+i+1],dd=V[(j+1)*(cols+1)+i];
-const k=(a>=L?1:0)|(b>=L?2:0)|(cc>=L?4:0)|(dd>=L?8:0);const S=T[k];if(!S.length)continue;const x0=i*CS,y0=j*CS;
-const P=e=>e===0?[x0+(L-a)/(b-a)*CS,y0]:e===1?[x0+CS,y0+(L-b)/(cc-b)*CS]:e===2?[x0+(L-dd)/(cc-dd)*CS,y0+CS]:[x0,y0+(L-a)/(dd-a)*CS];
-for(const s of S){const p=P(s[0]),q=P(s[1]);x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1])}}
-x.stroke()}}
-function upd(){tt=.05;draw()}
-let q=0;const req=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;upd()})};
-size();upd();addEventListener('resize',()=>{size();upd()});
+(()=>{const c=document.getElementById('net');if(!c)return;const x=c.getContext('2d');
+const dpr=Math.min(devicePixelRatio||1,2);
+const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function draw(){const w=innerWidth,h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+const G=30,R=rnd(77),D=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+const N=Math.round(w*h/(G*G*11));x.lineJoin='round';x.lineCap='round';x.lineWidth=1.3;
+const pad=(px,py,col)=>{x.beginPath();x.arc(px,py,3.6,0,6.2832);x.fillStyle='#ebe9f0';x.fill();x.strokeStyle=col;x.stroke()};
+for(let n=0;n<N;n++){let px=Math.floor(R()*w/G)*G,py=Math.floor(R()*h/G)*G,dir=Math.floor(R()*8);const sx=px,sy=py;
+const col=R()<.08?'rgba(229,67,26,.42)':'rgba(29,58,138,.17)';x.strokeStyle=col;x.beginPath();x.moveTo(px,py);
+const segs=2+Math.floor(R()*3);
+for(let s=0;s<segs;s++){const len=1+Math.floor(R()*4);px+=D[dir][0]*len*G;py+=D[dir][1]*len*G;x.lineTo(px,py);dir=(dir+(R()<.5?1:7))%8}
+x.stroke();pad(sx,sy,col);pad(px,py,col)}
+x.strokeStyle='rgba(22,21,15,.16)';x.lineWidth=1.2;
+for(let n=0;n<Math.round(N/9);n++){const cx=Math.floor(R()*w/G)*G,cy=Math.floor(R()*h/G)*G,cw=G*(2+Math.floor(R()*2)),ch=G*(1+Math.floor(R()*2));
+x.fillStyle='#ebe9f0';x.fillRect(cx,cy,cw,ch);x.strokeRect(cx,cy,cw,ch);
+x.beginPath();for(let p=cx+9;p<cx+cw-4;p+=10){x.moveTo(p,cy);x.lineTo(p,cy-6);x.moveTo(p,cy+ch);x.lineTo(p,cy+ch+6)}x.stroke();
+x.beginPath();x.arc(cx+7,cy+7,2,0,6.2832);x.stroke()}}
+draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
 })();
 </script>
 </body>
